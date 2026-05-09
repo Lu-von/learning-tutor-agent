@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能学习辅导Agent系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>学习助手</h2>
+                <span class="badge">AI Agent</span>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-panel="chat">
+                    <span class="icon">&#x1F4AC;</span> 智能对话
+                </button>
+                <button class="nav-btn" data-panel="plan">
+                    <span class="icon">&#x1F4C5;</span> 学习计划
+                </button>
+                <button class="nav-btn" data-panel="code">
+                    <span class="icon">&#x1F4BB;</span> 代码助手
+                </button>
+                <button class="nav-btn" data-panel="knowledge">
+                    <span class="icon">&#x1F4DA;</span> 知识库
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="session-info">
+                    <span id="sessionId">未连接</span>
+                </div>
+                <button id="newChatBtn" class="btn-secondary">新对话</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chat Panel -->
+            <section id="panel-chat" class="panel active">
+                <div class="panel-header">
+                    <h3>智能对话</h3>
+                    <p class="subtitle">向AI学习助手提问，获取学科辅导、代码分析等帮助</p>
+                </div>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="welcome-message">
+                            <h2>&#x1F393; 欢迎使用智能学习辅导系统</h2>
+                            <p>我可以帮助您：</p>
+                            <ul>
+                                <li><strong>学科辅导</strong> — 数学、计算机、物理等学科概念解释</li>
+                                <li><strong>代码分析</strong> — 代码解释、调试、优化建议</li>
+                                <li><strong>学习计划</strong> — 制定个性化学习路线</li>
+                                <li><strong>知识检索</strong> — 基于上传资料回答问题</li>
+                            </ul>
+                            <p class="hint">请在下方输入您的问题开始对话</p>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <div class="input-row">
+                            <textarea id="chatInput" placeholder="输入您的问题... (Shift+Enter 换行, Enter 发送)" rows="1"></textarea>
+                            <button id="sendBtn" class="btn-primary">发送</button>
+                        </div>
+                        <div class="input-hints">
+                            <button class="hint-chip" data-text="请解释二叉树的遍历方式">二叉树遍历</button>
+                            <button class="hint-chip" data-text="帮我写一个Python快速排序算法">快速排序</button>
+                            <button class="hint-chip" data-text="如何制定Python学习计划？">学习计划</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Plan Panel -->
+            <section id="panel-plan" class="panel">
+                <div class="panel-header">
+                    <h3>学习计划制定</h3>
+                    <p class="subtitle">输入学习目标，生成个性化学习计划</p>
+                </div>
+                <div class="plan-container">
+                    <div class="plan-form">
+                        <div class="form-group">
+                            <label>学科名称</label>
+                            <input type="text" id="planSubject" placeholder="例如：Python编程、线性代数、机器学习">
+                        </div>
+                        <div class="form-group">
+                            <label>学习目标</label>
+                            <textarea id="planGoal" rows="3" placeholder="例如：从零基础到能独立完成数据分析项目"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>计划时长（周）</label>
+                                <input type="number" id="planWeeks" value="4" min="1" max="52">
+                            </div>
+                            <button id="genPlanBtn" class="btn-primary">生成计划</button>
+                        </div>
+                    </div>
+                    <div class="plan-result" id="planResult">
+                        <div class="empty-state">
+                            <span class="empty-icon">&#x1F4C5;</span>
+                            <p>点击"生成计划"查看AI为您定制学习路线</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Code Panel -->
+            <section id="panel-code" class="panel">
+                <div class="panel-header">
+                    <h3>代码助手</h3>
+                    <p class="subtitle">分析代码、查找Bug、优化性能、生成代码</p>
+                </div>
+                <div class="code-container">
+                    <div class="code-form">
+                        <div class="form-row">
+                            <select id="codeLanguage">
+                                <option value="python">Python</option>
+                                <option value="java">Java</option>
+                                <option value="cpp">C++</option>
+                                <option value="javascript">JavaScript</option>
+                                <option value="typescript">TypeScript</option>
+                            </select>
+                            <select id="codeTask">
+                                <option value="explain">代码解释</option>
+                                <option value="debug">Bug调试</option>
+                                <option value="optimize">性能优化</option>
+                                <option value="generate">代码生成</option>
+                            </select>
+                        </div>
+                        <textarea id="codeInput" rows="10" placeholder="在此粘贴代码或描述需求..."></textarea>
+                        <div class="form-group">
+                            <input type="text" id="codeQuestion" placeholder="附加问题（可选）">
+                        </div>
+                        <button id="analyzeCodeBtn" class="btn-primary">分析代码</button>
+                    </div>
+                    <div class="code-result" id="codeResult">
+                        <div class="empty-state">
+                            <span class="empty-icon">&#x1F4BB;</span>
+                            <p>粘贴代码并选择分析模式，AI将帮您理解和改进代码</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Knowledge Panel -->
+            <section id="panel-knowledge" class="panel">
+                <div class="panel-header">
+                    <h3>知识库管理</h3>
+                    <p class="subtitle">上传学习资料，基于资料内容进行智能问答</p>
+                </div>
+                <div class="knowledge-container">
+                    <div class="upload-area" id="uploadArea">
+                        <span class="upload-icon">&#x1F4C4;</span>
+                        <p>拖拽文件到此处或点击上传</p>
+                        <p class="upload-hint">支持 PDF, TXT, MD, 代码文件 (最大 50MB)</p>
+                        <input type="file" id="fileInput" hidden accept=".pdf,.txt,.md,.py,.java,.cpp,.js,.ts,.cs">
+                        <button id="uploadBtn" class="btn-secondary">选择文件</button>
+                    </div>
+                    <div class="upload-status" id="uploadStatus"></div>
+                    <div class="knowledge-chat">
+                        <div class="chat-messages" id="knowledgeMessages">
+                            <div class="empty-state">
+                                <span class="empty-icon">&#x1F4DA;</span>
+                                <p>上传资料后可在此基于资料内容提问</p>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <div class="input-row">
+                                <input type="text" id="knowledgeInput" placeholder="基于资料库提问...">
+                                <button id="knowledgeSendBtn" class="btn-primary">提问</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/markdown.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
